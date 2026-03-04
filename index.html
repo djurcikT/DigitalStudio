@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+
+        <title>Creative Digital Studio</title>
+
+        <style>
+            :root {
+                --bg: #f4f7fb;
+                --text: #111;
+                --primary: #0d6efd;
+                --card: #ffffff;
+            }
+
+            body.dark {
+                --bg: #0f172a;
+                --text: #e5e7eb;
+                --card: #1e293b;
+            }
+
+            body {
+                margin: 0;
+                background: linear-gradient(
+                    80deg,
+                    rgba(242, 167, 222, 1) 0%,
+                    rgba(123, 194, 232, 1) 50%,
+                    rgba(141, 224, 202, 1) 100%
+                );
+                animation: bgMove 18s ease infinite;
+                color: var(--text);
+                scroll-behavior: smooth;
+                transition: 0.3s;
+                font-family:
+                    Segoe UI,
+                    sans-serif;
+            }
+
+            @keyframes bgMove {
+                0% {
+                    background-position: 0% 50%;
+                }
+                50% {
+                    background-position: 100% 50%;
+                }
+                100% {
+                    background-position: 0% 50%;
+                }
+            }
+
+            /* NAV */
+            .custom-nav {
+                position: fixed;
+                top: 0;
+                width: 100%;
+                z-index: 1000;
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(15px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+                transition: 0.3s;
+            }
+
+            .custom-nav.scrolled {
+                background: rgba(0, 0, 0, 0.5);
+                padding: 5px 20px;
+            }
+
+            .navbar-brand,
+            .nav-link {
+                color: #fff !important;
+            }
+
+            .nav-link {
+                position: relative;
+            }
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                background: #fff;
+                left: 0;
+                bottom: 0;
+                transition: 0.3s;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .navbar-toggler {
+                border: none;
+            }
+            .navbar-toggler:focus {
+                outline: none;
+            }
+
+            /* HERO */
+            .hero {
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+                color: #fff;
+            }
+
+            .parallax-layer {
+                position: absolute;
+                width: 110%;
+                height: 110%;
+                top: -5%;
+                left: -5%;
+                background-size: cover;
+                background-position: center;
+                transition: transform 0.1s;
+            }
+
+            .bg {
+                background: url('media/background.png');
+                background-size: cover;
+                background-position: center;
+                z-index: 1;
+            }
+
+            .glow {
+                background: radial-gradient(
+                    circle,
+                    rgba(13, 110, 253, 0.4),
+                    transparent 60%
+                );
+                z-index: 2;
+            }
+
+            .hero-content {
+                z-index: 3;
+                position: relative;
+            }
+
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(40px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .hero h1 {
+                animation: fadeUp 1.2s ease;
+            }
+
+            /* SECTIONS */
+            .section {
+                padding: 80px 0;
+                width: 85%;
+                margin: auto;
+                scroll-margin-top: 80px;
+            }
+
+            /* GLASS CARDS */
+            .card {
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 15px;
+                transition: 0.4s;
+            }
+
+            .card:hover {
+                transform: translateY(-12px) scale(1.03);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            }
+
+            /* CLIENTS */
+            .client-logo {
+                opacity: 0.6;
+                transition: 0.4s;
+            }
+            .client-logo:hover {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+
+            /* BUTTON */
+            .premium-btn {
+                position: relative;
+                padding: 14px 35px;
+                border: none;
+                color: #fff;
+                font-weight: 600;
+                border-radius: 40px;
+                background: linear-gradient(
+                    45deg,
+                    #0d6efd,
+                    #6f42c1,
+                    #0dcaf0
+                );
+                background-size: 300%;
+                transition: 0.4s;
+                overflow: hidden;
+            }
+
+            .premium-btn:hover {
+                background-position: right;
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(13, 110, 253, 0.5);
+            }
+
+            .premium-btn::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(
+                    120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.6),
+                    transparent
+                );
+                transition: 0.6s;
+            }
+
+            .premium-btn:hover::before {
+                left: 100%;
+            }
+
+            /* COUNTER */
+            .counter {
+                font-size: 45px;
+                font-weight: bold;
+            }
+
+            /* CAROUSEL */
+
+            .carousel-item {
+                height: 70vh; /* izaberi visinu */
+            }
+
+            .carousel-item img {
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+                transition: transform 0.6s ease;
+            }
+
+            .carousel-item:hover img {
+                transform: scale(1.05);
+            }
+
+            /* CONTACT */
+            .contact-wrapper {
+                display: grid;
+                grid-template-columns: 1fr 1.5fr;
+                gap: 40px;
+
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(20px);
+                border-radius: 20px;
+                padding: 50px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .contact-info {
+                color: white;
+            }
+
+            .contact-info i {
+                margin-right: 10px;
+                color: #0d6efd;
+            }
+
+            /* INPUTS */
+
+            .contact-form {
+                display: flex;
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .input-group-modern {
+                position: relative;
+            }
+
+            .input-group-modern i {
+                position: absolute;
+                top: 50%;
+                left: 15px;
+                transform: translateY(-50%);
+                color: white;
+            }
+
+            .input-group-modern input,
+            .input-group-modern textarea {
+                width: 100%;
+                padding: 14px 14px 14px 45px;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                background: rgba(255, 255, 255, 0.05);
+                color: white;
+                outline: none;
+                transition: 0.3s;
+            }
+
+            .input-group-modern textarea {
+                min-height: 120px;
+                resize: none;
+            }
+
+            /* FLOAT LABEL */
+
+            .input-group-modern label {
+                position: absolute;
+                left: 45px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: rgba(255, 255, 255, 0.7);
+                pointer-events: none;
+                transition: 0.3s;
+            }
+
+            .input-group-modern input:focus,
+            .input-group-modern textarea:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 15px rgba(13, 110, 253, 0.4);
+            }
+
+            .input-group-modern input:focus + label,
+            .input-group-modern input:valid + label,
+            .input-group-modern textarea:focus + label,
+            .input-group-modern textarea:valid + label {
+                top: -10px;
+                font-size: 12px;
+                color: #0d6efd;
+            }
+            /* BUTTON STATES */
+
+            .submit-btn {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .submit-btn .loader,
+            .submit-btn .success-check {
+                display: none;
+            }
+
+            /* LOADER */
+
+            .loader {
+                width: 22px;
+                height: 22px;
+                border: 3px solid rgba(255, 255, 255, 0.3);
+                border-top: 3px solid white;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+                margin: auto;
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* SUCCESS */
+
+            .success-check {
+                font-size: 20px;
+                animation: pop 0.4s ease;
+            }
+
+            @keyframes pop {
+                0% {
+                    transform: scale(0);
+                }
+                80% {
+                    transform: scale(1.2);
+                }
+                100% {
+                    transform: scale(1);
+                }
+            }
+
+            /* STATES */
+
+            .submit-btn:active {
+                transform: scale(0.97);
+            }
+
+            .submit-btn.loading .btn-text {
+                display: none;
+            }
+
+            .submit-btn.loading .loader {
+                display: block;
+            }
+
+            .submit-btn.success {
+                background: #28a745;
+            }
+
+            .submit-btn.success .loader {
+                display: none;
+            }
+
+            .submit-btn.success .success-check {
+                display: block;
+            }
+
+            /* RESPONSIVE */
+
+            @media (max-width: 768px) {
+                .contact-wrapper {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* REVEAL */
+            .reveal {
+                opacity: 0;
+                transform: translateY(60px);
+                transition: 1s all ease;
+            }
+
+            .reveal.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            footer {
+                background: #00000050;
+                color: #fff;
+                padding: 20px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg custom-nav">
+            <a
+                class="navbar-brand"
+                href="#home"
+                >DigitalStudio</a
+            >
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-toggle="collapse"
+                data-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"
+                    ><i
+                        class="bi bi-list"
+                        style="color: white; font-size: 28px"
+                    ></i
+                ></span>
+            </button>
+
+            <div
+                class="collapse navbar-collapse justify-content-end"
+                id="navbarNav"
+            >
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="#home"
+                            >Home</a
+                        >
+                    </li>
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="#services"
+                            >Services</a
+                        >
+                    </li>
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="#stats"
+                            >Results</a
+                        >
+                    </li>
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="#gallery"
+                            >Gallery</a
+                        >
+                    </li>
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="#contact"
+                            >Contact</a
+                        >
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <section
+            class="hero"
+            id="home"
+        >
+            <div class="parallax-layer bg"></div>
+            <div class="parallax-layer glow"></div>
+
+            <div class="hero-content">
+                <h1>Creative Digital Studio</h1>
+                <p>Building modern digital experiences</p>
+                <p>
+                    This is a fictional project created for portfolio
+                    purposes only
+                </p>
+                <button
+                    class="premium-btn"
+                    onclick="
+                        document
+                            .querySelector('#contact')
+                            .scrollIntoView({ behavior: 'smooth' })
+                    "
+                >
+                    Contact us
+                </button>
+            </div>
+        </section>
+
+        <section
+            class="section reveal"
+            id="services"
+        >
+            <h2 class="text-center mb-5">Our Services</h2>
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <i class="bi bi-code-slash display-4"></i>
+                        <h5>Web Development</h5>
+                        <p>Fast and responsive business websites.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <i class="bi bi-palette display-4"></i>
+                        <h5>UI / UX Design</h5>
+                        <p>Clean modern interface solutions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <i class="bi bi-phone display-4"></i>
+                        <h5>Responsive Design</h5>
+                        <p>Perfect on all devices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section text-center reveal">
+            <h2 class="mb-5">Trusted By</h2>
+            <div class="row align-items-center">
+                <div class="col-md-2 col-4">
+                    <img
+                        src="media/git-logo.avif"
+                        class="img-fluid client-logo"
+                    />
+                </div>
+                <div class="col-md-2 col-4">
+                    <img
+                        src="media/google-logo.avif"
+                        class="img-fluid client-logo"
+                    />
+                </div>
+                <div class="col-md-2 col-4">
+                    <img
+                        src="media/hp-logo.avif"
+                        class="img-fluid client-logo"
+                    />
+                </div>
+                <div class="col-md-2 col-4">
+                    <img
+                        src="media/nike-logo.avif"
+                        class="img-fluid client-logo"
+                    />
+                </div>
+                <div class="col-md-2 col-4">
+                    <img
+                        src="media/paypal-logo.avif"
+                        class="img-fluid client-logo"
+                    />
+                </div>
+                <div class="col-md-2 col-4">
+                    <img
+                        src="media/wordpress-logo.avif"
+                        class="img-fluid client-logo"
+                    />
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section text-center reveal"
+            id="stats"
+        >
+            <h2 class="mb-5">Our Results</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div
+                        class="counter"
+                        data-target="50"
+                    >
+                        0
+                    </div>
+                    <p>Projects</p>
+                </div>
+                <div class="col-md-3">
+                    <div
+                        class="counter"
+                        data-target="30"
+                    >
+                        0
+                    </div>
+                    <p>Clients</p>
+                </div>
+                <div class="col-md-3">
+                    <div
+                        class="counter"
+                        data-target="5"
+                    >
+                        0
+                    </div>
+                    <p>Years Experience</p>
+                </div>
+                <div class="col-md-3">
+                    <div
+                        class="counter"
+                        data-target="100"
+                    >
+                        0
+                    </div>
+                    <p>Satisfaction %</p>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section reveal"
+            id="gallery"
+        >
+            <h2 class="text-center mb-5">Projects</h2>
+            <div
+                id="carouselExample"
+                class="carousel slide"
+                data-ride="carousel"
+            >
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img
+                            src="media/proj1.avif"
+                            class="d-block w-100"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="carousel-item">
+                        <img
+                            src="media/proj2.avif"
+                            class="d-block w-100"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="carousel-item">
+                        <img
+                            src="media/proj3.avif"
+                            class="d-block w-100"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="carousel-item">
+                        <img
+                            src="media/proj4.avif"
+                            class="d-block w-100"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="carousel-item">
+                        <img
+                            src="media/proj5.avif"
+                            class="d-block w-100"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="carousel-item">
+                        <img
+                            src="media/proj6.avif"
+                            class="d-block w-100"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="carousel-item">
+                        <img
+                            src="media/proj7.avif"
+                            class="d-block w-100"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="carousel-item">
+                        <img
+                            src="media/proj8.avif"
+                            class="d-block w-100"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section reveal"
+            id="contact"
+        >
+            <h2 class="text-center mb-5">Let's Work Together</h2>
+
+            <div class="contact-wrapper">
+                <!-- LEFT INFO -->
+                <div class="contact-info">
+                    <h4>Start your project</h4>
+                    <p>
+                        Tell us about your idea and we’ll turn it into
+                        a modern digital experience.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-envelope"></i>
+                        hello@digitalstudio.com
+                    </p>
+                    <p>
+                        <i class="bi bi-telephone"></i> +381 60 123
+                        456
+                    </p>
+                    <p>
+                        <i class="bi bi-geo-alt"></i> Novi Sad, Serbia
+                    </p>
+                </div>
+
+                <!-- FORM -->
+                <form class="contact-form">
+                    <div class="input-group-modern">
+                        <i class="bi bi-person"></i>
+                        <input
+                            type="text"
+                            required
+                        />
+                        <label>Name</label>
+                    </div>
+
+                    <div class="input-group-modern">
+                        <i class="bi bi-envelope"></i>
+                        <input
+                            type="email"
+                            required
+                        />
+                        <label>Email</label>
+                    </div>
+
+                    <div class="input-group-modern textarea">
+                        <i class="bi bi-chat-dots"></i>
+                        <textarea required></textarea>
+                        <label>Message</label>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="premium-btn w-100 submit-btn"
+                    >
+                        <span class="btn-text">Send Message</span>
+                        <span class="loader"></span>
+                        <span class="success-check">✓</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="text-center">
+            <p>© 2026 djurcikT</p>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            const counters = document.querySelectorAll('.counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        let counter = entry.target;
+                        let target = +counter.dataset.target;
+                        let count = 0;
+                        const update = () => {
+                            count += target / 80;
+                            if (count < target) {
+                                counter.innerText = Math.floor(count);
+                                requestAnimationFrame(update);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        update();
+                        observer.unobserve(counter);
+                    }
+                });
+            });
+            counters.forEach((c) => observer.observe(c));
+
+            function reveal() {
+                document.querySelectorAll('.reveal').forEach((el) => {
+                    let windowHeight = window.innerHeight;
+                    let elementTop = el.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - 100) {
+                        el.classList.add('active');
+                    }
+                });
+            }
+            window.addEventListener('scroll', reveal);
+
+            window.addEventListener('scroll', () => {
+                document
+                    .querySelector('.custom-nav')
+                    .classList.toggle(
+                        'scrolled',
+                        window.scrollY > 50,
+                    );
+            });
+
+            /* PARALLAX */
+            document.addEventListener('mousemove', (e) => {
+                const x = (window.innerWidth / 2 - e.pageX) / 40;
+                const y = (window.innerHeight / 2 - e.pageY) / 40;
+                document.querySelector('.bg').style.transform =
+                    `translate(${x}px,${y}px)`;
+                document.querySelector('.glow').style.transform =
+                    `translate(${x * 2}px,${y * 2}px)`;
+            });
+
+            /* FORM SUBMIT */
+            const form = document.querySelector('.contact-form');
+            const button = document.querySelector('.submit-btn');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // loading state
+                button.classList.add('loading');
+
+                // fake sending delay
+                setTimeout(() => {
+                    button.classList.remove('loading');
+                    button.classList.add('success');
+
+                    // reset form
+                    form.reset();
+
+                    // return button after 2s
+                    setTimeout(() => {
+                        button.classList.remove('success');
+                    }, 2000);
+                }, 1800);
+            });
+
+            reveal();
+        </script>
+    </body>
+</html>
